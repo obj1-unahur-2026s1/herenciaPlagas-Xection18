@@ -1,7 +1,7 @@
 import elementos.*
 
 class Plaga {
-  const poblacion
+  var poblacion
   
   method trasmiteEnfermedad() = (poblacion >= 10) and self.condicionAdicional()
   
@@ -11,16 +11,21 @@ class Plaga {
   
   method atacar(unElemento) {
     unElemento.recibirAtaqueDe(self)
-    self.efectosDeAtacar()
+    poblacion = poblacion * 1.1
   }
 }
 
 class Cucarachas inherits Plaga {
-  const pesoPromedio
+  var pesoPromedio
   
   override method nivelDeDaño() = poblacion * 0.5
   
   override method condicionAdicional() = pesoPromedio >= 10
+
+  override method atacar(unElemento) {
+    super(unElemento);
+    pesoPromedio =+ 2
+  }
 }
 
 class Pulgas inherits Plaga {
@@ -30,7 +35,10 @@ class Pulgas inherits Plaga {
 }
 
 class Garrapatas inherits Pulgas {
-  
+    override method atacar(unElemento) {
+        unElemento.recibirAtaqueDe(self)
+        poblacion = poblacion * 1.2
+    }
 }
 
 class Mosquitos inherits Plaga {
